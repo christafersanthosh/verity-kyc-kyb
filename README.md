@@ -1,8 +1,10 @@
 # Verity KYC/KYB Verification Platform
 
-This package contains the updated FastAPI backend and React/Vite frontend.
+Verity is a full-stack KYC (Know Your Customer) and KYB (Know Your Business) verification platform built with a FastAPI backend and React/Vite frontend.
 
-## Features included in this update
+The platform streamlines applicant onboarding, document processing, OCR-based information extraction, verification, risk assessment, and administrative review.
+
+## Features
 
 - Applicant registration/login and applicant-owned application listing.
 - Secure applicant document upload with 5 MB limit and extension allowlist.
@@ -12,11 +14,47 @@ This package contains the updated FastAPI backend and React/Vite frontend.
 - Applicant document access restricted to the owner of the application.
 - Admin application review: approve, reject, or request information with reviewer notes.
 - Applicant portal displays current status and reviewer notes.
+- Explainable risk scoring and risk classification.
+- Audit logging of application review activities.
 - Additive SQLite migration for the new document verification-result column.
 - Configurable Tesseract executable path.
-- Git ignore rules and safe `.env.example` templates.
 
-## Local setup
+## Technology Stack
+
+- **Frontend:** React, Vite, Tailwind CSS
+- **Backend:** Python, FastAPI
+- **Database:** SQLite, SQLAlchemy
+- **Authentication:** JWT
+- **OCR:** Tesseract OCR
+- **PDF Processing:** pdfplumber
+- **Validation:** Pydantic
+- **Testing:** pytest
+
+## Project Structure
+
+```text
+verity-kyc-kyb/
+├── backend/
+│   ├── app/
+│   │   ├── routers/
+│   │   ├── services/
+│   │   ├── database.py
+│   │   ├── main.py
+│   │   ├── models.py
+│   │   ├── schemas.py
+│   │   └── security.py
+│   ├── tests/
+│   ├── requirements.txt
+│   └── create_admin.py
+├── frontend/
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
+├── .gitignore
+└── README.md
+```
+
+## Local Setup
 
 ### Backend (Windows CMD)
 
@@ -28,7 +66,7 @@ python -m pip install -r requirements.txt
 copy .env.example .env
 ```
 
-Edit `backend\.env` and set a unique `JWT_SECRET_KEY`. Install Tesseract OCR separately. If Tesseract is not on PATH, set `TESSERACT_CMD` in `.env`.
+Edit `backend\.env` and set a unique `JWT_SECRET_KEY`. Install Tesseract OCR separately. If Tesseract is not on PATH, configure `TESSERACT_CMD` in `.env`.
 
 Start the API:
 
@@ -36,7 +74,9 @@ Start the API:
 python -m uvicorn app.main:app --reload
 ```
 
-API docs: http://127.0.0.1:8000/docs
+Backend URL: http://127.0.0.1:8000
+
+API documentation: http://127.0.0.1:8000/docs
 
 ### Frontend (second CMD window)
 
@@ -49,14 +89,61 @@ npm run dev
 
 Open the Vite URL printed in the terminal (normally http://localhost:5173).
 
-## Tests and verification status
+## Testing and Verification
 
-The Python source files passed syntax compilation. The risk-engine and verification-service focused tests passed (6 tests). The complete backend test suite could not be validated in this build environment because it lacks the local Windows Tesseract executable and the `pwdlib` dependency. The frontend production build could not be run here because frontend dependencies were not installed successfully. Run `python -m pytest -v` and `npm run build` on your Windows development machine after installing dependencies.
+The project was tested in the local Windows development environment.
 
-## Important production/security notes
+- Backend test suite: 11 tests passed, 1 warning.
+- Frontend production build: Successful.
+- Backend health endpoint: Verified.
+- API documentation: Verified.
+- Applicant registration and login: Tested.
+- Application submission and document upload: Tested.
+- Admin review and application status updates: Tested.
+- Audit log retrieval: Tested.
+
+Run backend tests:
+
+```cmd
+python -m pytest -v
+```
+
+Run frontend production build:
+
+```cmd
+npm run build
+```
+
+## Application Workflow
+
+1. Applicant registers and logs in.
+2. Applicant submits a KYC/KYB application.
+3. Applicant uploads supporting documents.
+4. OCR extracts information from uploaded documents.
+5. Verification services compare extracted information with submitted information.
+6. The risk engine calculates a risk score and classification.
+7. Administrator reviews the application.
+8. Administrator approves, rejects, or requests additional information.
+9. Review activities are recorded in the audit log.
+
+## Important Production and Security Notes
 
 - Never commit `.env`, real secrets, local databases, or applicant documents.
 - Uploaded files are served through authenticated API routes, not a public static uploads directory.
 - Automated OCR comparison is not a legal identity or business-registry validation. Reviewers must independently verify source documents and make final decisions.
 - For production, use HTTPS, a strong unique JWT secret, a managed persistent database, private object storage, backups, rate limiting, malware scanning, and a documented retention/deletion policy.
 - Review the generated `.env.example` files and set deployment-specific CORS origins before production.
+
+## Project Status
+
+**Working portfolio MVP – Local development and testing completed.**
+
+Production deployment and external verification-service integrations are future enhancements.
+
+## Author
+
+**Christafer Santhosh**
+
+GitHub: https://github.com/christafersanthosh
+
+Repository: https://github.com/christafersanthosh/verity-kyc-kyb
