@@ -30,6 +30,55 @@ The platform streamlines applicant onboarding, document processing, OCR-based in
 - **Validation:** Pydantic
 - **Testing:** pytest
 
+
+## System Architecture
+
+Verity follows a full-stack architecture consisting of a React frontend, FastAPI backend, document processing services, risk assessment engine and relational database.
+
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[Applicant Portal] --> C[React + Vite Frontend]
+    B[Admin Dashboard] --> C
+
+    C -->|REST API / HTTP| D[FastAPI Backend]
+
+    D --> E[JWT Authentication]
+    D --> F[Application Management]
+    D --> G[Document Management]
+
+    G --> H[OCR Processing]
+    H --> I[Tesseract OCR]
+    H --> J[PDF Text Extraction]
+
+    I --> K[Information Extraction]
+    J --> K
+
+    K --> L[Document Verification]
+    L --> M[Risk Assessment Engine]
+
+    D --> N[(SQLite Database)]
+    F --> N
+    G --> N
+    L --> N
+    M --> N
+
+    D --> O[Audit Logging]
+    O --> N
+```
+
+### Architecture Components
+
+- **Frontend:** React and Vite provide separate applicant and administrator interfaces.
+- **Backend:** FastAPI handles REST API requests and application business logic.
+- **Authentication:** JWT-based authentication protects application endpoints.
+- **OCR Engine:** Tesseract OCR and PDF processing extract information from submitted documents.
+- **Verification Engine:** Compares extracted document information with applicant-submitted details.
+- **Risk Assessment:** Calculates risk scores and classifies applications based on defined risk factors.
+- **Database:** SQLite with SQLAlchemy stores application records, document information and audit logs.
+- **API Documentation:** Swagger UI provides interactive API testing and documentation.
+
 ## Project Structure
 
 ```text
