@@ -54,6 +54,44 @@ verity-kyc-kyb/
 └── README.md
 ```
 
+## Application Screenshots
+
+### Frontend – Administrator Dashboard
+
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+
+### Application Management
+
+![Applications](docs/screenshots/applications.png)
+
+### Application Details and Risk Assessment
+
+![Application Details](docs/screenshots/application-details.png)
+
+### Applicant Portal
+
+![Applicant Portal](docs/screenshots/applicant-portal.png)
+
+### Login Interface
+
+![Login](docs/screenshots/login.png)
+
+## Backend – API Documentation
+
+Built using FastAPI with interactive Swagger UI documentation.
+
+### Swagger API Overview
+
+![Swagger Overview](docs/screenshots/swagger-overview.png)
+
+### Document Upload API
+
+![Document Upload API](docs/screenshots/document-upload-api.png)
+
+### API Response
+
+![API Response](docs/screenshots/api-response.png)
+
 ## Local Setup
 
 ### Backend (Windows CMD)
